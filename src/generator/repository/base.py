@@ -1,0 +1,13 @@
+from datetime import datetime
+from typing import Protocol
+
+from generator.models import Airline, Airport, Flight
+
+
+class Repository(Protocol):
+    def ensure_schema(self) -> None: ...
+    def seed_catalog(
+        self, airports: tuple[Airport, ...], airlines: tuple[Airline, ...]
+    ) -> None: ...
+    def insert_flights(self, rows: list[Flight]) -> None: ...
+    def max_event(self) -> datetime | None: ...
